@@ -1,0 +1,37 @@
+name: Build KRONOSON Meridia VST3 (Windows x64)
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    name: Windows Release x64 VST3
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (Release x64)
+        run: cmake -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3 Plugin
+        run: cmake --build build --config Release --target Meridia_VST3 --parallel
+
+      - name: Stage VST3 bundle
+        shell: bash
+        run: |
+          mkdir -p dist
+          find build -type d -name "*.vst3" -prune -exec cp -r {} dist/ \;
+          ls -la dist
+
+      - name: Upload Windows VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Meridia-Windows-VST3
+          path: dist/*.vst3
+          if-no-files-found: error
