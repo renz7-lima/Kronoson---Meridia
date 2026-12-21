@@ -10,7 +10,9 @@
 
 // 22-segment discrete LED IN/OUT meter card.
 // Supports classic wide mode (196 px) and slim floating sidebar mode (78 px) in Expanded view.
-class LevelMeterCard : public juce::Component, private juce::Timer
+class LevelMeterCard : public juce::Component,
+                       public juce::SettableTooltipClient,
+                       private juce::Timer
 {
 public:
     explicit LevelMeterCard (MeridiaAudioProcessor& p);
