@@ -1,0 +1,97 @@
+================================================================================
+KRONOSON MERIDIA — DYNAMIC EQ VST3 (WINDOWS x64)
+PARCHE DELTA FINAL — FASE 3
+================================================================================
+
+CONTENIDO DEL ZIP (SOLO ARCHIVOS MODIFICADOS + CHANGELOG)
+--------------------------------------------------------------------------------
+  CHANGELOG_FASE3.txt        (este documento)
+  Source/Parameters.h        (modificado)
+  Source/Parameters.cpp      (modificado)
+  Source/LookAndFeel.h       (modificado)
+  Source/LookAndFeel.cpp     (modificado)
+  Source/DynamicEQ.h         (modificado)
+  Source/DynamicEQ.cpp       (modificado)
+  Source/Analyzer.h          (modificado)
+  Source/Analyzer.cpp        (modificado)
+  Source/PluginProcessor.h   (modificado)
+  Source/PluginProcessor.cpp (modificado)
+  Source/EQCanvas.h          (modificado)
+  Source/EQCanvas.cpp        (modificado)
+  Source/PluginEditor.h      (modificado)
+  Source/PluginEditor.cpp    (modificado)
+
+COMPATIBILIDAD TOTAL CON CMAKE Y GITHUB ACTIONS
+--------------------------------------------------------------------------------
+  - NO se ha añadido ningún archivo .cpp nuevo.
+  - NO se ha renombrado ningún archivo ni cambiado la estructura de carpetas.
+  - CMakeLists.txt y .github/workflows/build-vst3.yml de Fase 1 funcionan al
+    100% sin modificaciones (Windows Release x64 VST3, JUCE 8.0.4, C++20).
+
+ORDEN DE SOBRESCRITURA (APLICAR SOBRE FASE 1 + FASE 2)
+--------------------------------------------------------------------------------
+1. Asegúrate de tener tu carpeta raíz "kronoson-meridia-vst3/" con Fase 1.
+   (Si aún no aplicaste Fase 2, puedes sobrescribir Fase 3 directamente encima:
+   todos los archivos de Source/ incluyen tanto Fase 1, Fase 2 como Fase 3).
+2. Descomprime "kronoson-meridia-vst3-fase3.zip".
+3. Copia CHANGELOG_FASE3.txt y la carpeta "Source/" dentro de la raíz
+   "kronoson-meridia-vst3/" y selecciona "Reemplazar los archivos en el destino".
+4. Sube los cambios a tu repositorio en GitHub.
+5. Abre la pestaña Actions y espera el check verde en "Windows Release x64".
+6. Descarga el artefacto "Meridia-Windows-VST3" y copia Meridia.vst3 en:
+   C:\Program Files\Common Files\VST3\Meridia.vst3
+
+LAS 11 MEJORAS IMPLEMENTADAS EN ESTA FASE 3
+--------------------------------------------------------------------------------
+1. Zoom y Pan del gráfico EQ:
+   - Ctrl + rueda: zoom horizontal en log-Hz centrado en el ratón (1× a 8×).
+   - Ctrl + Shift + rueda: zoom vertical de rango dB (±12 / ±24 / ±36 dB).
+   - Espacio + arrastre o botón medio: pan suave por todo el espectro.
+   - Doble clic en vacío o Ctrl+0 / Home: restablece zoom y pan.
+2. Undo / Redo visual (historial real de 64 pasos, mínimo 30):
+   - Iconos vectoriales en barra superior + atajos Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z.
+   - Preserva el modo Normal/Expandido al deshacer/rehacer.
+3. Export / Import de curva EQ como archivo .keq (JSON) independiente de presets:
+   - Menú de carpeta en la barra superior con FileChooser asíncrono.
+4. EQ Matching reutilizando el módulo SpectrumAnalyzer/FFT existente:
+   - Sin código FFT duplicado: SpectrumAnalyzer::computeSpectrumFromBuffer()
+     reutiliza la FFT Hann de 4096 puntos.
+   - Carga audio referencia (WAV/AIFF/FLAC/OGG) o captura espectro actual.
+   - Export/Import de curvas de referencia (.kref JSON) entre instancias.
+   - Aplica aproximación automática (50% / 75% / 100%) y muestra la curva
+     de referencia punteada en el lienzo EQ.
+5. Presets de usuario en carpetas locales:
+   - Menú de presets muestra presets de fábrica + archivos .keq de la carpeta
+     Documentos\KRONOSON\Meridia\Presets (editable y abrible en Explorador).
+6. Onboarding tooltips de primera vez + atajos de teclado:
+   - Banner guía persistente (%APPDATA%\KRONOSON\Meridia\Meridia.settings),
+     cerrable con "Entendido" y reabrible con el icono "?".
+   - Flechas (fino), Shift+Flechas (grueso), Ctrl+Arriba/Abajo (Q),
+     Ctrl+Izq/Der (cambiar banda), Ctrl+Clic nodo / Ctrl+R (reset 0 dB),
+     Ctrl+Z/Y (Undo/Redo), Ctrl+0/Home (reset zoom), F11 (Expandir), Espacio (Pan).
+7. Filtros de Fase Lineal opcionales (FIR) en modo mastering:
+   - Toggle "LP" / "Lin-Phase" en barra superior.
+   - Convolución Overlap-Add sin asignaciones ni locks (kernel simétrico de
+     1025 muestras + hop 512 => latencia PDC real exacta de 1024 muestras / factor OS).
+8. Comparación A/B con copia real persistente:
+   - Los slots A y B se guardan dentro del XML de sesión del DAW (compatible
+     con sesiones anteriores de Fase 1 y Fase 2).
+   - Feedback visual rápido "→A" / "→B" al copiar.
+9. Auto-Bypass configurable por silencio (ahorro CPU):
+   - En pestaña Routing: switch "Auto-Bypass", umbral (-96 a -40 dB) y Hold
+     (50 a 2000 ms). Muestra "SLEEP" en menta en la barra superior.
+10. Pulido final de LookAndFeel, iconografía vectorial y High-DPI en Windows:
+    - Iconos vectoriales nítidos (Undo, Redo, Expand, Collapse, File, Match, Help).
+    - Sombras multicapa sutiles en tarjetas flotantes y chevron en ComboBox.
+11. Modo Pantalla Completa / Vista Expandida (estilo Pro-Q 4 + distribución Kronoson):
+    - Icono expandir en top bar, doble clic en barra superior o tecla F11.
+    - Top bar fina flotante (~44 px), gráfico EQ ocupando ~85% del área,
+      medidores IN/OUT flotantes a la derecha (manteniendo 22 LEDs), y tarjeta
+      inferior flotante centrada con márgenes y el mismo orden lógico de controles.
+    - Estado normal/expandido guardado en APVTS y restaurado al reabrir el proyecto.
+
+RESUMEN DE VERIFICACIÓN ESTÁTICA
+--------------------------------------------------------------------------------
+- Sin M_PI, sin juce::Font(float) obsoletos, con juce::Rectangle<float> en drawText.
+- Sin asignaciones de memoria ni mutexes en processBlock / Audio thread.
+- Totalmente compatible con MSVC /W4 y C++20.
