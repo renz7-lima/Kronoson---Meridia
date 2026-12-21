@@ -5,7 +5,9 @@
 #include "Parameters.h"
 #include <functional>
 
-class EQCanvas : public juce::Component, private juce::Timer
+class EQCanvas : public juce::Component,
+                 public juce::SettableTooltipClient,
+                 private juce::Timer
 {
 public:
     explicit EQCanvas (MeridiaAudioProcessor& processor);
